@@ -1,0 +1,222 @@
+/* 번개맨 3차 시안 — "프로 툴" (포토샵·블렌더 같은 어두운 작업 화면).
+   배치(HTML 구조·순서·그리드)는 원본 그대로. 색만이 아니라 부품 모양 자체를 바꿉니다:
+   패널 제목줄, 세그먼트 컨트롤, 토글 스위치, 부위 칩, 어두운 뷰포트, 채팅 스레드. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/400.css");
+
+:root{
+  --bg:#17181a; --chrome:#1f2023; --panel:#26272b; --raise:#2f3035; --hover:#383a40;
+  --line:#34363b; --line-2:#44464d;
+  --text:#e9e9ea; --dim:#a2a4aa; --faint:#72757c;
+  --accent:#2f8cff; --accent-2:#1f74de; --accent-ink:#cfe3ff;
+  --mint:#7bd88f;   /* 미미 전용 */
+  --paper:var(--panel); --light:var(--raise); --muted:var(--dim); --ink:var(--text);
+  color-scheme:dark;
+  font-family:"Pretendard",-apple-system,sans-serif;
+}
+html body{background:var(--bg)!important;background-image:none!important;color:var(--text)!important;font-size:13px;-webkit-font-smoothing:antialiased}
+html body a{color:var(--accent-ink)}
+html body p,html body small,html body .note,html body .lookup-source,html body .preview-foot{color:var(--dim)!important}
+html body h2,html body h3,html body label,html body legend,html body strong{color:var(--text)}
+html body output,html body .format,html body [id$=-value],html body #zoom-value{font-family:"JetBrains Mono",ui-monospace,monospace!important;font-size:11.5px!important;color:var(--dim)!important}
+
+/* ── 앱 상단 바: 메뉴바처럼 얇고 꽉 차게 ── */
+html body header{position:sticky!important;top:0!important;margin:0!important;z-index:20;background:var(--chrome)!important;border:0!important;border-bottom:1px solid var(--line)!important}
+html body header .bar{width:100%!important;max-width:none!important;padding:0 16px!important;min-height:44px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .brand svg rect{fill:var(--mint)!important}
+html body .brand svg path{fill:#14301c!important}
+html body .brand-word{color:var(--text);font-weight:700;font-size:14px}
+html body .brand-word span{color:var(--mint)}
+html body .clothes-shortcut{color:var(--dim)!important;text-decoration:none!important;font-size:12.5px;padding:6px 10px;border-radius:5px}
+html body .clothes-shortcut:hover{background:var(--hover);color:var(--text)!important}
+html body main{width:calc(100% - 24px)!important;max-width:1400px}
+html body .mobile-jump{background:var(--chrome)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .mobile-jump a{color:var(--dim)!important}
+html body .hero{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* ── 패널: 제목줄이 있는 도킹 패널 ── */
+html body .workspace section,html body .hero section,html body .preview,html body .editor,html body .source,html body .clothes-studio{
+  background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:6px!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:hidden;
+}
+html body .section-head{
+  background:var(--chrome);border-bottom:1px solid var(--line);
+  margin:-1rem -1rem 12px!important;padding:8px 10px 8px 14px!important;min-height:44px;
+}
+html body .section-head h2{
+  font-size:11px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--dim)!important;
+  display:flex;align-items:center;gap:8px;
+}
+html body .section-head h2::before{ /* 패널 손잡이 점 6개 */
+  content:"";width:6px;height:10px;opacity:.55;
+  background:radial-gradient(circle,var(--dim) 1px,transparent 1.3px) 0 0/3px 3.4px;
+}
+html body .player-lookup,html body .coupon-form,html body .paint-panel>div,html body .palette-board,
+html body .saved-colors,html body .color-launch,html body .clothes-card,html body .gen-progress{
+  background:var(--raise)!important;border:1px solid var(--line)!important;border-radius:6px!important;box-shadow:none!important;color:var(--text)
+}
+html body .clothes-banner,html body .clothes-head{background:var(--chrome)!important;border-radius:0!important;border-bottom:1px solid var(--line)!important}
+html body .wallet,html body .coupon-form{border-top-color:var(--line)!important}
+html body fieldset legend,html body .design-fields label,html body .inspect-fields label{font-size:11px!important;font-weight:600!important;color:var(--faint)!important;letter-spacing:.02em}
+
+/* ── 버튼: 테두리 없는 툴 버튼 ── */
+html body button:not(.swatch):not(.color-chip):not(.saved-chip):not(.favorite-add):not(.favorite-empty){
+  background:var(--raise)!important;background-image:none!important;color:var(--text)!important;
+  border:1px solid var(--line-2)!important;border-radius:5px!important;box-shadow:none!important;
+  font-size:12px!important;font-weight:500!important;min-height:30px;transition:background .1s;
+}
+html body button:not(:disabled):not(.swatch):not(.color-chip):hover{background:var(--hover)!important}
+html body button.dark:not(#\#),html body .bar .dark:not(#\#){background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;font-weight:600!important}
+html body button.dark:not(#\#):not(:disabled):hover{background:var(--accent-2)!important}
+html body button[aria-pressed=true]:not(#\#){background:#2f8cff26!important;border-color:var(--accent)!important;color:var(--accent-ink)!important}
+html body button:disabled{opacity:.4}
+
+/* 세그먼트 컨트롤 (돌려보기/직접 그리기/화면 이동, 연필/지우개…) */
+html body .mode,html body .tools,html body .edit-tools{
+  display:inline-flex!important;gap:0!important;padding:2px!important;background:var(--bg)!important;
+  border:1px solid var(--line)!important;border-radius:7px!important;box-shadow:none!important;
+}
+html body .mode button:not(#\#),html body .tools button:not(#\#){background:transparent!important;border-color:transparent!important;color:var(--dim)!important}
+html body .mode button[aria-pressed=true]:not(#\#),html body .tools button[aria-pressed=true]:not(#\#){background:var(--hover)!important;color:var(--text)!important;border-color:var(--line-2)!important}
+
+/* 셀렉트·입력 */
+html body select{
+  appearance:none!important;-webkit-appearance:none!important;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a2a4aa' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center!important;
+  color:var(--text)!important;border:1px solid var(--line-2)!important;border-radius:5px!important;box-shadow:none!important;
+  padding-right:26px!important;font-size:12.5px!important;min-height:30px!important;
+}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body textarea{
+  background:var(--bg)!important;color:var(--text)!important;border:1px solid var(--line-2)!important;border-radius:5px!important;box-shadow:none!important;font-size:12.5px
+}
+html body input::placeholder,html body textarea::placeholder{color:var(--faint)!important}
+html body a:focus-visible,html body button:focus-visible,html body select:focus-visible,html body input:focus-visible,html body textarea:focus-visible,html body .stage:focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px}
+
+/* 팔 모양: 라디오 → 세그먼트 */
+html body fieldset:has(input[name=rig]){display:flex;flex-wrap:wrap;align-items:center;gap:0}
+html body fieldset:has(input[name=rig]) legend{width:100%;margin-bottom:6px}
+html body label:has(>input[name=rig]){
+  margin:0!important;padding:6px 14px;border:1px solid var(--line-2);background:var(--bg);color:var(--dim);cursor:pointer;font-size:12.5px
+}
+html body label:has(>input[name=rig]):first-of-type{border-radius:5px 0 0 5px}
+html body label:has(>input[name=rig]):last-of-type{border-radius:0 5px 5px 0;border-left:0}
+html body label:has(>input[name=rig]:checked){background:var(--hover);color:var(--text);border-color:var(--accent)}
+html body input[name=rig]{position:absolute;opacity:0;pointer-events:none}
+
+/* 표시 옵션 체크박스 → 토글 스위치 */
+html body .appearance-toggles input[type=checkbox],html body #show-layer-2d,html body #show-layer{
+  appearance:none;-webkit-appearance:none;width:26px;height:15px;border-radius:9px;background:var(--line-2);position:relative;vertical-align:-3px;margin-right:6px;cursor:pointer;transition:background .15s;flex:none
+}
+html body .appearance-toggles input[type=checkbox]::after,html body #show-layer-2d::after,html body #show-layer::after{
+  content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .15s
+}
+html body .appearance-toggles input[type=checkbox]:checked,html body #show-layer-2d:checked,html body #show-layer:checked{background:var(--accent)}
+html body .appearance-toggles input[type=checkbox]:checked::after,html body #show-layer-2d:checked::after,html body #show-layer:checked::after{transform:translateX(11px)}
+
+/* 부위 선택 체크박스 → 칩 */
+html body label:has(>input[name=clothes-part]),html body label:has(>input[name=revise-part]){
+  display:inline-flex!important;align-items:center;padding:5px 11px;margin:0 4px 4px 0!important;border:1px solid var(--line-2);border-radius:999px;background:var(--bg);color:var(--dim);cursor:pointer;font-size:12px
+}
+html body label:has(>input[name=clothes-part]:checked),html body label:has(>input[name=revise-part]:checked){background:#2f8cff22;border-color:var(--accent);color:var(--accent-ink)}
+html body input[name=clothes-part],html body input[name=revise-part]{position:absolute;opacity:0;pointer-events:none}
+html body input{accent-color:var(--accent)}
+
+/* 슬라이더 */
+html body input[type=range]{accent-color:var(--accent)}
+
+/* ── 3D 뷰포트: 어두운 무대 + 바닥 격자 ── */
+html body .stage{border:1px solid var(--line)!important;border-radius:6px!important;background-color:#101113!important}
+html body .view-bar,html body .camera-actions{color:var(--dim)}
+html body .zoom-group{background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:6px!important;padding:2px}
+html body .zoom-group button:not(#\#){border-color:transparent!important;background:transparent!important}
+
+/* 2D 픽셀판: 체커보드 바탕 */
+html body .editor canvas,html body #pixels{background-color:#2b2c30!important}
+
+/* 색 칸 */
+html body .swatch,html body .color-chip,html body .saved-chip{border-radius:3px!important;border:1px solid #00000055!important;box-shadow:none!important}
+
+/* 저장 버튼 */
+html body button.save-skin-3d:not(#\#){min-height:42px!important;font-size:13.5px!important}
+html body .save-skin-3d span{background:#ffffff2e!important;color:#fff!important;border-radius:4px!important}
+html body .preview-draft{background:#2f8cff22!important;color:var(--accent-ink)!important;border-radius:4px!important}
+
+/* ═══════════ 프롬프트 = 미미와의 채팅 창 ═══════════ */
+html body .ai-compose{
+  margin:12px 0 10px!important;padding:0!important;overflow:hidden;
+  background:var(--bg)!important;border:1px solid var(--accent)!important;border-radius:10px!important;
+  box-shadow:0 0 0 3px #2f8cff22!important;
+}
+html body .ai-compose-head{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--chrome);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--dim)}
+html body .ai-compose-head b{color:var(--text);font-weight:650;font-size:12.5px}
+html body .ai-compose-head .dot{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+html body .compose-spark{display:none!important}
+html body .chat-log{display:flex;flex-direction:column;gap:10px;padding:12px 12px 4px;max-height:230px;overflow:auto}
+html body .ai-compose-intro{display:flex!important;align-items:flex-end!important;gap:8px!important;margin:0!important}
+html body .ai-compose-intro>div{background:var(--raise);border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:8px 11px;max-width:88%}
+html body .ai-compose h3{font-size:13px!important;font-weight:600!important;margin:0 0 3px!important;color:var(--text)!important}
+html body .ai-compose-intro p{font-size:12px!important;color:var(--dim)!important;margin:0}
+html body .mimi-wrap{flex:none;width:34px;height:34px;position:relative;border-radius:8px;background:#20352a;border:1px solid #2f5a3e;overflow:hidden}
+html body .mimi-wrap svg{position:absolute;inset:3px;width:26px;height:26px;image-rendering:pixelated}
+html body .mimi-wrap .blink{animation:mimi-blink 4.2s steps(1) infinite}
+html body .mimi-wrap .open{animation:mimi-open 4.2s steps(1) infinite}
+@keyframes mimi-blink{0%,93%{opacity:0}94%,97%{opacity:1}98%,100%{opacity:0}}
+@keyframes mimi-open{0%,93%{opacity:1}94%,97%{opacity:0}98%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){html body .mimi-wrap .blink{animation:none;opacity:0}html body .mimi-wrap .open{animation:none}}
+html body .msg-me{align-self:flex-end;max-width:85%;background:var(--accent);color:#fff;border-radius:12px 12px 3px 12px;padding:8px 11px;font-size:12.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+html body .msg-me img{display:block;max-width:120px;border-radius:6px;margin-bottom:6px}
+html body .msg-mimi{display:flex;align-items:flex-end;gap:8px}
+html body .msg-mimi>div{background:var(--raise);border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:8px 11px;font-size:12.5px;color:var(--text)}
+html body .typing{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+html body .typing i{width:5px;height:5px;border-radius:50%;background:var(--dim);animation:typing 1s infinite}
+html body .typing i:nth-child(2){animation-delay:.15s}html body .typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{opacity:.25}30%{opacity:1}}
+
+html body .compose-field{margin:8px 10px 0;background:var(--panel)!important;border:1px solid var(--line-2)!important;border-radius:9px!important;box-shadow:none!important;padding:4px 6px 6px!important}
+html body .compose-field:focus-within{border-color:var(--accent)!important}
+html body .compose-field textarea{background:transparent!important;border:0!important;color:var(--text)!important;font-size:13.5px!important;min-height:58px!important;line-height:1.55!important;resize:none!important}
+html body .compose-actions{display:flex;align-items:center}
+html body .compose-attach{border:0!important;background:transparent!important;color:var(--dim)!important;font-size:12px!important;border-radius:6px!important;padding:6px 8px}
+html body .compose-attach:hover{background:var(--hover)!important;color:var(--text)!important}
+html body button.compose-send:not(#\#){margin-left:auto;background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;font-weight:600!important;min-height:30px!important;padding:0 11px!important;border-radius:7px!important}
+html body .compose-send kbd{font:10.5px/1 "JetBrains Mono",monospace;background:#ffffff2b;border-radius:3px;padding:2px 4px;margin-left:3px}
+html body .ai-compose>small{display:block;padding:6px 12px 9px;font-size:11px!important;color:var(--faint)!important;margin:0!important}
+html body .request-gate{color:var(--dim)!important;font-size:12px}
+
+/* 첫 방문 안내 */
+html body dialog.welcome{background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line-2)!important;border-radius:12px!important;box-shadow:0 20px 60px #000a!important}
+html body .welcome::backdrop{background:#000b!important}
+html body .welcome h2{color:var(--text)!important;font-size:24px!important;letter-spacing:-.02em!important}
+html body .welcome li,html body .welcome p{color:var(--dim)!important}
+html body .welcome-ai{background:var(--accent)!important;color:#fff!important;border:0!important;border-radius:8px!important;outline:0!important;box-shadow:none!important}
+html body .welcome-dismiss{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;color:var(--dim)!important}
+html body .welcome-tag{color:var(--mint)!important}
+
+.draft-ribbon{position:fixed;right:12px;bottom:12px;z-index:99;font:12px/1 "Pretendard",sans-serif;background:var(--accent);color:#fff;padding:8px 10px;border-radius:6px}
+
+/* 남아 있던 밝은 면 정리 */
+html body .player-lookup form,html body .player-entry input,html body .canvas-wrap,html body .favorite-tray,
+html body .favorite-add,html body .favorite-empty,html body .file-pick label,html body .upload,html body .file-icon,
+html body .part-switch,html body .paint-panel,html body .view-group,html body .inline-coupon,html body .compose-file:not([hidden]),
+html body .clothes-panel textarea,html body .clothes-step h3 span,html body #color-3d-inline,html body .hero .view-scene>#color-3d-inline:not([hidden]),
+html body .revise-launch,html body .ai-guide,html body .color-label input,html body .design textarea,html body #photo-preview,
+html body .mobile-ai-slot,html body dialog{
+  background:var(--raise)!important;background-image:none!important;border-color:var(--line)!important;color:var(--text)!important;box-shadow:none!important
+}
+html body .player-lookup form{background:transparent!important;border:0!important;padding:0!important}
+html body .file-pick label *,html body .upload *{color:var(--dim)}
+html body .canvas-wrap{background:#1b1c1f!important}
+html body .body-map button:not(#\#){background:var(--bg)!important;border-color:var(--line-2)!important;color:var(--dim)!important;font-size:11px!important;min-height:0}
+html body .body-map button[aria-pressed=true]:not(#\#){background:#2f8cff33!important;border-color:var(--accent)!important;color:var(--accent-ink)!important}
+html body .clothes-method label{background:var(--bg)!important;border:1px solid var(--line-2)!important;color:var(--dim)!important;border-radius:6px!important}
+html body .clothes-method label:has(input:checked){background:#2f8cff22!important;border-color:var(--accent)!important;color:var(--accent-ink)!important}
+html body .clothes-step h3 span{background:var(--accent)!important;color:#fff!important;border-radius:4px!important}
+html body .clothes-studio h2,html body .clothes-studio h3{color:var(--text)!important}
+html body .clothes-banner p{color:var(--dim)!important}
+html body .favorite-tray *{color:var(--dim)}
+html body .paint-panel label,html body .paint-panel span{color:var(--dim)}
+html body .wallet button:not(#\#),html body .view-bar button:not(#\#){background:var(--raise)!important}
+html{background:var(--bg)!important}
+html body footer{background:transparent!important;color:var(--faint)!important}
+html body .opacity-control label,html body [for^=transparency]{color:var(--dim)!important}
