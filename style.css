@@ -503,7 +503,7 @@ header .brand{gap:.45rem;flex:none}header .brand svg{width:26px;height:26px}.bra
 /* A low-contrast overworld behind the model; editing grid stays on the model itself. */
 .hero .view-scene>.stage{
   background-color:#dce9ea;
-  background-image:radial-gradient(ellipse at 50% 43%,#f2f5e59c 0%,#e3edd648 46%,#21332c38 100%),url("/overworld.webp");
+  background-image:radial-gradient(ellipse at 50% 43%,#f2f5e59c 0%,#e3edd648 46%,#21332c38 100%),url("overworld.webp");
   background-size:cover;
   background-position:center,center 52%;
   background-repeat:no-repeat;
