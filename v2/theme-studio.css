@@ -229,3 +229,35 @@ html body .compose-field{background:var(--panel)!important}
 html body .msg-mimi>div,html body .ai-compose-intro>div{background:var(--raise)}
 html body .workspace section,html body .preview,html body .editor,html body .source,html body .clothes-studio{box-shadow:0 1px 2px #1d1f230d!important}
 html body .compose-send kbd,html body .save-skin-3d span{background:#ffffff33!important}
+
+/* ═══ 강조 부분에 색 넣기 (형님 피드백 877) ═══
+   파랑 = AI·프롬프트, 초록 = 저장·내보내기, 주황 = 옷만 바꾸기 */
+:root{--ai:#1f7cf0;--ai-ink:#ffffff;--save:#1f9d55;--save-2:#178046;--clothes:#ff7a2f}
+/* 프롬프트 채팅창: 머리줄을 진한 파랑 띠로, 본문은 옅은 파랑 */
+html body .ai-compose{border:2px solid var(--ai)!important}
+html body .ai-compose-head{background:var(--ai)!important;color:#dbe9ff!important;border-bottom:0!important}
+html body .ai-compose-head b{color:#fff!important}
+html body .ai-compose-head .dot{background:#7dffa8!important;box-shadow:0 0 0 2px #ffffff55}
+html body button.compose-send:not(#\#){background:var(--ai)!important;border-color:var(--ai)!important}
+html body .msg-me{background:var(--ai)!important}
+html body .mimi-wrap{background:#dff5e3!important;border-color:#9fd8ab!important}
+/* 저장·내보내기: 초록 */
+html body button.save-skin-3d:not(#\#),html body .bar #export:not(#\#){background:var(--save)!important;border-color:var(--save)!important;color:#fff!important}
+html body button.save-skin-3d:not(#\#):hover,html body .bar #export:not(#\#):hover{background:var(--save-2)!important}
+/* 선택된 도구: 테두리만이 아니라 색 채우기 */
+html body .mode button[aria-pressed=true]:not(#\#),html body .tools button[aria-pressed=true]:not(#\#){background:var(--ai)!important;color:#fff!important;border-color:var(--ai)!important}
+html body label:has(>input[name=rig]:checked){background:var(--ai)!important;color:#fff!important;border-color:var(--ai)!important}
+html body .appearance-toggles input[type=checkbox]:checked,html body #show-layer-2d:checked,html body #show-layer:checked{background:var(--ai)!important}
+/* 옷만 바꾸기: 주황 */
+html body .clothes-banner,html body .clothes-head{background:var(--clothes)!important;border-bottom:0!important}
+html body .clothes-banner *,html body .clothes-head *{color:#fff!important}
+html body .clothes-banner p,html body .clothes-head p{color:#fff2e8!important}
+html body .clothes-step h3 span{background:var(--clothes)!important;color:#fff!important}
+html body label:has(>input[name=clothes-part]:checked){background:var(--clothes)!important;border-color:var(--clothes)!important;color:#fff!important}
+html body .clothes-method label:has(input:checked){background:#ff7a2f1f!important;border-color:var(--clothes)!important;color:#c24d0c!important}
+html body .clothes-studio button.dark:not(#\#){background:var(--clothes)!important;border-color:var(--clothes)!important}
+html body .clothes-shortcut{color:var(--clothes)!important;font-weight:600}
+/* 패널 제목줄 왼쪽 색 표시 */
+html body .preview .section-head{box-shadow:inset 3px 0 0 var(--ai)}
+html body .source .section-head{box-shadow:inset 3px 0 0 var(--ai)}
+html body .editor .section-head{box-shadow:inset 3px 0 0 var(--save)}
