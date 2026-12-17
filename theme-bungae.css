@@ -1,0 +1,226 @@
+/* 번개맨 시안 — "픽셀 작업대" 테마.
+   배치(HTML 구조·순서·그리드)는 원본 그대로 두고, 색·글꼴·테두리·질감만 바꿉니다.
+   원본 style.css 뒤에 불러와서 덮어씁니다. */
+@import url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+:root{
+  --ink:#2a231c;          /* 거의 검정에 가까운 흙색 잉크 */
+  --paper:#fffaf0;        /* 크림 종이 */
+  --sand:#f3ead6;         /* 배경 모래색 */
+  --dirt:#8a5a35;         /* 흙 */
+  --grass:#5c9e31;        /* 잔디 (주 강조색) */
+  --grass-dk:#3f7420;
+  --sun:#ffd23f;          /* 프롬프트 전용 노랑 */
+  --sky:#9fd4f0;
+  --line:#2a231c;
+  --light:#f3ead6;
+  --muted:#6b5e4e;
+  --accent:#3f7420;
+  --px:3px;               /* 픽셀 한 칸 두께 */
+  font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;
+  color:var(--ink);
+}
+
+/* ── 바탕: 그라데이션 얼룩·유리 효과 제거, 모래색 + 8px 모눈 ── */
+html body{
+  background:var(--sand)!important;
+  background-image:
+    linear-gradient(#2a231c0d 1px,transparent 1px),
+    linear-gradient(90deg,#2a231c0d 1px,transparent 1px)!important;
+  background-size:16px 16px!important;
+  background-repeat:repeat!important;
+  color:var(--ink);
+}
+
+/* ── 제목·라벨·버튼: 픽셀 글꼴(Galmuri), 본문은 Pretendard 그대로 ── */
+html body h2,html body h3,html body legend,html body .brand-word,
+html body button.dark,html body .mobile-jump a,html body .clothes-shortcut,
+html body .section-head h2,html body .wallet strong,
+html body .welcome h2,html body .welcome-tag{
+  font-family:"Galmuri11","Pretendard",sans-serif!important;
+  letter-spacing:0!important;
+}
+html body h2{font-size:1.05rem!important;font-weight:700}
+
+/* ── 카드: 둥근 모서리·흐린 그림자 대신 굵은 테두리 + 딱 떨어지는 그림자 ── */
+html body .workspace section,
+html body .hero section,
+html body .preview,
+html body .editor,
+html body .source,
+html body .clothes-studio,
+html body .clothes-card,
+html body .player-lookup,
+html body .coupon-form{
+  background:var(--paper)!important;
+  border:var(--px) solid var(--ink)!important;
+  border-radius:0!important;
+  box-shadow:6px 6px 0 var(--ink)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body .player-lookup,html body .coupon-form{box-shadow:3px 3px 0 var(--ink)!important;background:#fff!important}
+
+/* ── 상단 바: 유리 → 잔디 블록 띠 ── */
+html body header{background:transparent!important;border:0!important}
+html body header .bar,html body .mobile-jump{
+  background:var(--paper)!important;
+  border:var(--px) solid var(--ink)!important;
+  border-radius:0!important;
+  box-shadow:0 6px 0 var(--grass),0 9px 0 var(--ink)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body .brand svg rect{fill:var(--grass)!important;rx:0}
+html body .brand svg path{fill:#fff!important}
+html body .brand-word{font-family:"Galmuri14","Galmuri11",sans-serif!important;font-size:1.15rem}
+html body .brand-word span{color:var(--grass)}
+html body .format{color:var(--muted)!important}
+
+/* ── 버튼: 알약 모양·그라데이션 제거, 눌리는 블록 버튼 ── */
+html body button,html body select,html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body textarea{
+  border-radius:0!important;
+}
+html body button:not(.swatch):not(.color-chip):not(.saved-chip):not(.favorite-add):not(.favorite-empty),html body select{
+  background:#fff!important;background-image:none!important;
+  border:2px solid var(--ink)!important;
+  box-shadow:2px 2px 0 var(--ink)!important;
+  color:var(--ink)!important;
+  transition:transform .06s,box-shadow .06s;
+}
+html body button:not(:disabled):hover{background:#fff5d6!important}
+html body button:not(:disabled):active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)!important}
+html body button.dark:not(#\#),html body button[aria-pressed=true]:not(#\#),html body .bar .dark:not(#\#){
+  background:var(--grass)!important;color:#fff!important;border-color:var(--ink)!important;
+  text-shadow:1px 1px 0 var(--grass-dk);
+}
+html body button.dark:not(:disabled):not(#\#):hover,html body button[aria-pressed=true]:not(#\#):hover{background:var(--grass-dk)!important}
+html body .bar .dark{border-radius:0!important;min-height:40px}
+html body .clothes-shortcut{color:var(--dirt)!important;text-decoration-thickness:2px}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]){
+  border:2px solid var(--ink)!important;background:#fff!important;box-shadow:inset 2px 2px 0 #2a231c1f!important;
+}
+html body input{accent-color:var(--grass)}
+html body a:focus-visible,html body button:focus-visible,html body select:focus-visible,
+html body input:focus-visible,html body textarea:focus-visible,html body .stage:focus-visible{
+  outline:3px dashed var(--grass)!important;outline-offset:3px;
+}
+
+/* ── 3D 무대: 하늘 + 모눈 ── */
+html body .stage{
+  border:var(--px) solid var(--ink)!important;border-radius:0!important;
+}
+html body .mode,html body .mode-3d{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* 저장 버튼은 가장 큰 행동이므로 잔디 블록 유지 */
+html body .save-skin-3d{min-height:54px;font-size:1rem!important}
+html body .save-skin-3d span{background:var(--sun)!important;color:var(--ink)!important;border:2px solid var(--ink);border-radius:0!important}
+
+/* 섹션 구분선 */
+html body .wallet,html body .coupon-form{border-top-color:var(--ink)!important}
+html body fieldset legend{font-size:.88rem}
+
+/* ════════════════════════════════════════════════
+   프롬프트 입력칸 = 채팅창. 화면에서 제일 눈에 띄게.
+   ════════════════════════════════════════════════ */
+html body .ai-compose{
+  position:relative;
+  margin:1rem 0 .8rem!important;
+  padding:.85rem .85rem .75rem;
+  background:var(--sun)!important;
+  border:var(--px) solid var(--ink)!important;
+  box-shadow:6px 6px 0 var(--ink)!important;
+  border-radius:0!important;
+}
+html body .ai-compose::before{ /* 블록 모서리 질감 */
+  content:"";position:absolute;inset:4px;pointer-events:none;
+  border:2px dashed #2a231c33;
+}
+html body .ai-compose-intro{align-items:flex-end!important;gap:.6rem!important;margin-bottom:.7rem!important;position:relative}
+html body .compose-spark{display:none!important}   /* ✦ 반짝이 아이콘 제거 */
+
+/* 마스코트 */
+html body .mimi{
+  flex:none;width:58px;height:58px;image-rendering:pixelated;
+  animation:mimi-hop 2.4s steps(2,end) infinite;
+  filter:drop-shadow(3px 3px 0 #2a231c55);
+}
+@keyframes mimi-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+html body .ai-compose:focus-within .mimi{animation:mimi-talk .5s steps(2,end) infinite}
+@keyframes mimi-talk{50%{transform:translateY(-3px) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){html body .mimi{animation:none!important}}
+
+/* 말풍선: 마스코트가 먼저 말을 건다 */
+html body .ai-compose-intro>div{
+  position:relative;flex:1;
+  background:#fff;border:2px solid var(--ink);
+  padding:.45rem .6rem .5rem;box-shadow:3px 3px 0 var(--ink);
+}
+html body .ai-compose-intro>div::before{ /* 말꼬리 (계단 모양) */
+  content:"";position:absolute;left:-10px;bottom:8px;width:10px;height:10px;
+  background:
+    linear-gradient(var(--ink),var(--ink)) 0 0/4px 2px no-repeat,
+    linear-gradient(#fff,#fff) 4px 2px/6px 6px no-repeat;
+  box-shadow:inset 0 -2px 0 var(--ink);
+  clip-path:polygon(0 0,100% 0,100% 100%,40% 100%);
+  background-color:var(--ink);
+}
+html body .ai-compose h3{font-size:.95rem!important;margin:0 0 .15rem!important;color:var(--ink)}
+html body .ai-compose-intro p{color:var(--muted)!important;font-size:.78rem!important}
+
+/* 입력창 본체: 채팅 입력 바 */
+html body .compose-field{
+  background:#fff!important;border:var(--px) solid var(--ink)!important;border-radius:0!important;
+  box-shadow:inset 3px 3px 0 #2a231c14!important;padding:.55rem .6rem!important;
+}
+html body .compose-field:focus-within{box-shadow:inset 3px 3px 0 #2a231c14,0 0 0 3px var(--grass)!important}
+html body .compose-field textarea{font-size:1rem!important;min-height:84px!important;line-height:1.55!important}
+html body .compose-field textarea::placeholder{color:#9a8b78}
+html body .compose-send:not(#\#){
+  min-height:46px!important;padding-inline:1rem!important;font-size:.92rem!important;
+  background:var(--grass)!important;color:#fff!important;
+}
+html body .compose-send svg{width:16px!important;height:16px!important;stroke-width:2.6!important}
+html body .compose-attach{
+  border:2px dashed var(--ink)!important;border-radius:0!important;background:transparent!important;
+  font-size:.82rem;padding:.4rem .6rem;color:var(--ink)!important;
+}
+html body .ai-compose>small{color:var(--ink)!important;opacity:.75;font-size:.76rem!important}
+html body .request-gate{font-weight:600}
+
+/* 옷 바꾸기 쪽 프롬프트도 같은 채팅 느낌으로 */
+html body .clothes-panel .compose-field{background:#fff!important}
+
+/* ── 첫 방문 안내창 ── */
+html body dialog.welcome{
+  border:var(--px) solid var(--ink)!important;border-radius:0!important;
+  background:var(--paper)!important;box-shadow:8px 8px 0 var(--ink)!important;
+}
+html body .welcome::backdrop{background:#2a231ccc!important}
+html body .welcome h2{font-family:"Galmuri14","Galmuri11",sans-serif!important;font-size:1.55rem!important;line-height:1.35!important}
+html body .welcome-ai{background:var(--grass)!important;color:#fff!important;border:var(--px) solid var(--ink)!important;border-radius:0!important;box-shadow:4px 4px 0 var(--ink)!important;outline:0!important}
+html body .welcome-dismiss{box-shadow:none!important;border:0!important;border-top:2px solid var(--ink)!important}
+
+/* ── 작은 요소 정리 ── */
+html body .color-chip,html body .swatch,html body [class*=chip]{border-radius:0!important}
+html body .gen-progress{border:2px solid var(--ink)!important;border-radius:0!important;background:#fff!important}
+html body .hero{background:transparent!important;border:0!important;box-shadow:none!important}
+html body .preview-draft{background:var(--sun)!important;border:2px solid var(--ink);border-radius:0!important;color:var(--ink)!important}
+
+/* 시안 표시 띠 */
+.draft-ribbon{
+  position:fixed;right:10px;bottom:10px;z-index:99;
+  font:12px/1 "Galmuri11",sans-serif;background:var(--ink);color:var(--sun);
+  padding:.5rem .65rem;border:2px solid var(--sun);
+}
+
+/* 팔레트 색 칸은 원래 색을 유지 */
+html body .swatch,html body .color-chip,html body .saved-chip{border:1px solid #2a231c66!important;box-shadow:none!important;transform:none!important}
+html body .icon-tool{font-weight:600}
+html body .compose-send,html body button{white-space:nowrap}
+html body .mimi{width:64px!important;height:64px!important}
+html body button.dark{font-weight:700}
+
+html body .mobile-jump a,html body .mobile-jump a[aria-current]{border-radius:0!important}
+html body .mobile-ai-slot{background:var(--paper)!important;border:var(--px) solid var(--ink)!important;border-radius:0!important;box-shadow:6px 6px 0 var(--ink)!important}
+html body .clothes-banner,html body .clothes-head{background:#e9dcc0!important;border-radius:0!important;border-bottom:2px solid var(--ink)!important}
+html body .color-launch,html body .saved-colors,html body .palette-board,html body .paint-panel>div{border-radius:0!important}
